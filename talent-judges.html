@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>혜빛쇼 심사위원 점수 입력</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #081a3a, #0b2755);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 {
+      margin-top: 30px;
+      font-size: 28px;
+      text-align: center;
+    }
+    .desc {
+      margin-top: 6px;
+      font-size: 13px;
+      opacity: 0.8;
+      text-align: center;
+    }
+    table {
+      border-collapse: collapse;
+      margin-top: 24px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    th, td {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+      font-size: 14px;
+    }
+    th {
+      background: rgba(0,0,0,0.25);
+      font-weight: 600;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    input[type="number"] {
+      width: 60px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: none;
+      text-align: right;
+    }
+    input[type="number"]:focus {
+      outline: 2px solid #ffd45b;
+    }
+    .btn {
+      margin-top: 20px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: #ffd45b;
+      color: #081a3a;
+      font-weight: 600;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.35);
+      font-size: 14px;
+    }
+    .btn:hover {
+      background: #ffe388;
+    }
+    .msg {
+      margin-top: 12px;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <h1>혜빛쇼 심사위원 점수 입력</h1>
+  <div class="desc">
+    각 팀에 대해 심사위원 5명의 점수(0~100점)를 입력한 후<br/>
+    아래 저장 버튼을 눌러 주세요. 저장 후 결과 화면에 자동 반영됩니다.
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>팀</th>
+        <th>심사위원 1</th>
+        <th>심사위원 2</th>
+        <th>심사위원 3</th>
+        <th>심사위원 4</th>
+        <th>심사위원 5</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 1~6번 팀 행 -->
+      <tr data-team="1">
+        <td>1번 팀</td>
+        <td><input type="number" min="0" max="100" id="j1-1" /></td>
+        <td><input type="number" min="0" max="100" id="j2-1" /></td>
+        <td><input type="number" min="0" max="100" id="j3-1" /></td>
+        <td><input type="number" min="0" max="100" id="j4-1" /></td>
+        <td><input type="number" min="0" max="100" id="j5-1" /></td>
+      </tr>
+      <tr data-team="2">
+        <td>2번 팀</td>
+        <td><input type="number" min="0" max="100" id="j1-2" /></td>
+        <td><input type="number" min="0" max="100" id="j2-2" /></td>
+        <td><input type="number" min="0" max="100" id="j3-2" /></td>
+        <td><input type="number" min="0" max="100" id="j4-2" /></td>
+        <td><input type="number" min="0" max="100" id="j5-2" /></td>
+      </tr>
+      <tr data-team="3">
+        <td>3번 팀</td>
+        <td><input type="number" min="0" max="100" id="j1-3" /></td>
+        <td><input type="number" min="0" max="100" id="j2-3" /></td>
+        <td><input type="number" min="0" max="100" id="j3-3" /></td>
+        <td><input type="number" min="0" max="100" id="j4-3" /></td>
+        <td><input type="number" min="0" max="100" id="j5-3" /></td>
+      </tr>
+      <tr data-team="4">
+        <td>4번 팀</td>
+        <td><input type="number" min="0" max="100" id="j1-4" /></td>
+        <td><input type="number" min="0" max="100" id="j2-4" /></td>
+        <td><input type="number" min="0" max="100" id="j3-4" /></td>
+        <td><input type="number" min="0" max="100" id="j4-4" /></td>
+        <td><input type="number" min="0" max="100" id="j5-4" /></td>
+      </tr>
+      <tr data-team="5">
+        <td>5번 팀</td>
+        <td><input type="number" min="0" max="100" id="j1-5" /></td>
+        <td><input type="number" min="0" max="100" id="j2-5" /></td>
+        <td><input type="number" min="0" max="100" id="j3-5" /></td>
+        <td><input type="number" min="0" max="100" id="j4-5" /></td>
+        <td><input type="number" min="0" max="100" id="j5-5" /></td>
+      </tr>
+      <tr data-team="6">
+        <td>6번 팀</td>
+        <td><input type="number" min="0" max="100" id="j1-6" /></td>
+        <td><input type="number" min="0" max="100" id="j2-6" /></td>
+        <td><input type="number" min="0" max="100" id="j3-6" /></td>
+        <td><input type="number" min="0" max="100" id="j4-6" /></td>
+        <td><input type="number" min="0" max="100" id="j5-6" /></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button class="btn" onclick="saveScores()">모든 점수 저장</button>
+
+  <div class="msg" id="msg"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getDatabase, ref, set, get } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDFvZOf2-48Qw6Ttu27h4aEcc58HwuaKdI",
+      authDomain: "hyekwnag.firebaseapp.com",
+      databaseURL: "https://hyekwnag-default-rtdb.firebaseio.com",
+      projectId: "hyekwnag",
+      storageBucket: "hyekwnag.firebasestorage.app",
+      messagingSenderId: "77494146847",
+      appId: "1:77494146847:web:bf4df48b5285287a69422a",
+      measurementId: "G-VV1QZF84SD"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const participantsRef = ref(db, "talentShow/participants");
+
+    // 기존 점수를 불러와서 폼에 미리 채우기
+    async function loadExistingScores() {
+      const snapshot = await get(participantsRef);
+      const data = snapshot.val() || {};
+      for (let i = 1; i <= 6; i++) {
+        const p = data[String(i)];
+        if (!p || !p.judgeScores) continue;
+        const s = p.judgeScores;
+        for (let j = 1; j <= 5; j++) {
+          const input = document.getElementById(`j${j}-${i}`);
+          if (input) {
+            const val = s[`j${j}`];
+            if (typeof val === "number") {
+              input.value = val;
+            }
+          }
+        }
+      }
+    }
+
+    loadExistingScores();
+
+    window.saveScores = async function () {
+      const msgEl = document.getElementById("msg");
+      msgEl.textContent = "저장 중...";
+
+      const newData = {};
+      for (let i = 1; i <= 6; i++) {
+        newData[i] = { judgeScores: {}, audienceVotes: 0 }; // audienceVotes는 기존 값 유지 위해 아래에서 덮어씀
+        for (let j = 1; j <= 5; j++) {
+          const input = document.getElementById(`j${j}-${i}`);
+          let val = Number(input.value);
+          if (isNaN(val)) val = 0;
+          if (val < 0) val = 0;
+          if (val > 100) val = 100;
+          newData[i].judgeScores[`j${j}`] = val;
+        }
+      }
+
+      // 기존 audienceVotes를 유지하기 위해 한 번 읽은 뒤 합쳐서 저장
+      const snapshot = await get(participantsRef);
+      const current = snapshot.val() || {};
+      for (let i = 1; i <= 6; i++) {
+        const key = String(i);
+        const cur = current[key];
+        if (cur && typeof cur.audienceVotes === "number") {
+          newData[i].audienceVotes = cur.audienceVotes;
+        } else {
+          newData[i].audienceVotes = 0;
+        }
+      }
+
+      try {
+        await set(participantsRef, newData);
+        msgEl.textContent = "모든 점수가 성공적으로 저장되었습니다.";
+      } catch (e) {
+        console.error(e);
+        msgEl.textContent = "저장 중 오류가 발생했습니다. 다시 시도해주세요.";
+      }
+    };
+  </script>
+</body>
+</html>
