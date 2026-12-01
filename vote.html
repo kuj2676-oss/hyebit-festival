@@ -154,14 +154,26 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
+    const VOTE_KEY = "hyebit-singer-voted";  // 이 키로 로컬에 저장
+
     window.vote = function(num) {
       const msgEl = document.getElementById("msg");
+
+      // 이미 이 기기에서 투표했는지 확인
+      const already = localStorage.getItem(VOTE_KEY);
+      if (already) {
+        msgEl.textContent = "이미 " + already + "번에 투표하셨습니다. 한 번만 투표할 수 있습니다.";
+        return;
+      }
+
       const voteRef = ref(db, "votes/" + num);
 
       runTransaction(voteRef, (current) => {
         return (current || 0) + 1;
       })
         .then(() => {
+          // 이 기기에서 어느 번호에 투표했는지 저장
+          localStorage.setItem(VOTE_KEY, String(num));
           msgEl.textContent = num + "번에게 투표가 완료되었습니다! 감사합니다.";
         })
         .catch((error) => {
