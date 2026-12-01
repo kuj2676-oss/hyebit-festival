@@ -79,12 +79,32 @@
 
     /* 모바일에서 버튼을 조금 더 넓게 보이게 */
     @media (max-width: 600px) {
-      .btn {
-        width: 40%;
-        height: 70px;
-        font-size: 20px;
-      }
-    }
+  .container {
+    margin-top: 32px;
+    padding: 0 12px 24px;
+    gap: 12px;               /* 버튼 간격 조금 줄이기 */
+  }
+
+  .btn {
+    width: 42%;              /* 한 줄에 2개씩 꽉 차게 */
+    height: 80px;
+    font-size: 20px;         /* 글자 조금만 줄여서 두 줄에도 넉넉하게 */
+  }
+
+  h1 {
+    font-size: 26px;         /* 제목 살짝 줄여서 위쪽 공간 확보 */
+  }
+
+  h2 {
+    font-size: 16px;
+  }
+
+  .msg {
+    font-size: 13px;
+    padding: 0 12px;
+  }
+}
+
   </style>
 </head>
 <body>
