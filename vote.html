@@ -2,53 +2,70 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>제44회 혜빛제 - 혜빛싱어 관객 투표</title>
   <style>
+    :root {
+      --bg-top: #081a3a;
+      --bg-bottom: #0b2755;
+      --accent: #ffd45b;
+      --text-main: #ffffff;
+      --text-dark: #081a3a;
+    }
+
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       text-align: center;
-      /* 결과판과 같은 네이비 그라데이션 배경 */
-      background: linear-gradient(180deg, #081a3a, #0b2755);
-      color: #fff;
+      background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+      color: var(--text-main);
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wrap {
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding-top: 32px;
-      padding-bottom: 24px;
+      padding: 20px 16px 24px;
     }
 
     h1 {
-      margin-top: 8px;
-      font-size: 32px;
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
     }
 
     h2 {
       margin-top: 6px;
-      font-size: 18px;
-      color: #ffd45b;
+      font-size: 15px;
+      color: var(--accent);
     }
 
     .container {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 16px;
-      margin-top: 24px;
-      padding: 0 16px 24px;
+      gap: 10px;
+      margin-top: 20px;
+      width: 100%;
+      max-width: 480px;
     }
 
     .btn {
-      width: 120px;
-      height: 80px;
+      flex: 1 1 48%;         /* 한 줄에 2개씩 */
+      max-width: 48%;
+      min-width: 140px;
+      height: 70px;
       border-radius: 16px;
       border: none;
       cursor: pointer;
-      background: #ffd45b;
-      color: #081a3a;
-      font-size: 22px;
+      background: var(--accent);
+      color: var(--text-dark);
+      font-size: 20px;
       font-weight: 700;
       box-shadow: 0 4px 10px rgba(0,0,0,0.35);
       transition: transform 0.1s ease, box-shadow 0.1s ease;
@@ -60,70 +77,65 @@
       font-weight: 500;
     }
 
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+    .btn:active {
+      transform: scale(0.97);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
     }
 
     .msg {
       margin-top: 18px;
-      font-size: 14px;
+      font-size: 13px;
       opacity: 0.9;
     }
 
     .small {
       margin-top: 6px;
-      font-size: 12px;
+      font-size: 11px;
       opacity: 0.7;
     }
 
-    /* 모바일에서 버튼을 조금 더 넓게 보이게 */
-    @media (max-width: 600px) {
-  .container {
-    margin-top: 32px;
-    padding: 0 12px 24px;
-    gap: 12px;               /* 버튼 간격 조금 줄이기 */
-  }
-
-  .btn {
-    width: 42%;              /* 한 줄에 2개씩 꽉 차게 */
-    height: 80px;
-    font-size: 20px;         /* 글자 조금만 줄여서 두 줄에도 넉넉하게 */
-  }
-
-  h1 {
-    font-size: 26px;         /* 제목 살짝 줄여서 위쪽 공간 확보 */
-  }
-
-  h2 {
-    font-size: 16px;
-  }
-
-  .msg {
-    font-size: 13px;
-    padding: 0 12px;
-  }
-}
-
+    /* PC / 큰 화면용: 조금 더 넓게 보이게 */
+    @media (min-width: 800px) {
+      h1 {
+        font-size: 32px;
+      }
+      h2 {
+        font-size: 18px;
+      }
+      .wrap {
+        padding-top: 40px;
+      }
+      .container {
+        max-width: 720px;
+        gap: 16px;
+      }
+      .btn {
+        flex: 0 0 120px;
+        max-width: 120px;
+        height: 80px;
+        font-size: 22px;
+      }
+    }
   </style>
 </head>
 <body>
-  <h1>제44회 혜빛제 - 혜빛싱어</h1>
-  <h2>관객 투표 페이지</h2>
+  <div class="wrap">
+    <h1>제44회 혜빛제 - 혜빛싱어</h1>
+    <h2>관객 투표 페이지</h2>
 
-  <div class="container">
-    <button class="btn" onclick="vote(1)">1번<span>투표하기</span></button>
-    <button class="btn" onclick="vote(2)">2번<span>투표하기</span></button>
-    <button class="btn" onclick="vote(3)">3번<span>투표하기</span></button>
-    <button class="btn" onclick="vote(4)">4번<span>투표하기</span></button>
-    <button class="btn" onclick="vote(5)">5번<span>투표하기</span></button>
-    <button class="btn" onclick="vote(6)">6번<span>투표하기</span></button>
+    <div class="container">
+      <button class="btn" onclick="vote(1)">1번<span>투표하기</span></button>
+      <button class="btn" onclick="vote(2)">2번<span>투표하기</span></button>
+      <button class="btn" onclick="vote(3)">3번<span>투표하기</span></button>
+      <button class="btn" onclick="vote(4)">4번<span>투표하기</span></button>
+      <button class="btn" onclick="vote(5)">5번<span>투표하기</span></button>
+      <button class="btn" onclick="vote(6)">6번<span>투표하기</span></button>
+    </div>
+
+    <div class="msg" id="msg">투표할 참가자 번호를 선택해주세요.</div>
+    <div class="small">※ 한 사람당 한 번만 투표하도록 안내해주세요.</div>
   </div>
 
-  <div class="msg" id="msg">투표할 참가자 번호를 선택해주세요.</div>
-  <div class="small">※ 한 사람당 한 번만 투표하도록 안내해주세요.</div>
-
-  <!-- Firebase JS SDK + Realtime Database -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
     import { getDatabase, ref, runTransaction } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
