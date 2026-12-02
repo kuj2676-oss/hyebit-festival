@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>혜빛쇼 심사위원 점수 입력</title>
   <style>
     body {
@@ -13,51 +14,51 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      padding: 20px 16px 24px;
+      text-align: center;
     }
     h1 {
-      margin-top: 30px;
-      font-size: 28px;
-      text-align: center;
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
     }
-    .desc {
+    .judge-label {
       margin-top: 6px;
-      font-size: 13px;
-      opacity: 0.8;
-      text-align: center;
-    }
-    table {
-      border-collapse: collapse;
-      margin-top: 24px;
-      background: rgba(255,255,255,0.06);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-    }
-    th, td {
-      padding: 10px 14px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-      text-align: center;
       font-size: 14px;
+      color: #ffd45b;
     }
-    th {
-      background: rgba(0,0,0,0.25);
+    .card {
+      margin-top: 18px;
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+    .team-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .team-name {
+      font-size: 15px;
       font-weight: 600;
     }
-    tr:last-child td {
-      border-bottom: none;
-    }
     input[type="number"] {
-      width: 60px;
+      width: 70px;
       padding: 4px 6px;
-      border-radius: 6px;
+      border-radius: 8px;
       border: none;
       text-align: right;
+      font-size: 14px;
     }
     input[type="number"]:focus {
       outline: 2px solid #ffd45b;
     }
     .btn {
-      margin-top: 20px;
+      margin-top: 18px;
       padding: 8px 18px;
       border-radius: 999px;
       border: none;
@@ -68,11 +69,12 @@
       box-shadow: 0 3px 8px rgba(0,0,0,0.35);
       font-size: 14px;
     }
-    .btn:hover {
-      background: #ffe388;
+    .btn:active {
+      transform: scale(0.97);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
     }
     .msg {
-      margin-top: 12px;
+      margin-top: 10px;
       font-size: 13px;
       opacity: 0.9;
     }
@@ -80,82 +82,43 @@
 </head>
 <body>
   <h1>혜빛쇼 심사위원 점수 입력</h1>
-  <div class="desc">
-    각 팀에 대해 심사위원 5명의 점수(0~100점)를 입력한 후<br/>
-    아래 저장 버튼을 눌러 주세요. 저장 후 결과 화면에 자동 반영됩니다.
+  <div class="judge-label" id="judgeLabel">심사위원 ?번</div>
+
+  <div class="card">
+    <!-- 1~6번 팀 점수 입력 -->
+    <div class="team-row">
+      <div class="team-name">1번 팀</div>
+      <input type="number" min="0" max="100" id="score-1" placeholder="0~100" />
+    </div>
+    <div class="team-row">
+      <div class="team-name">2번 팀</div>
+      <input type="number" min="0" max="100" id="score-2" placeholder="0~100" />
+    </div>
+    <div class="team-row">
+      <div class="team-name">3번 팀</div>
+      <input type="number" min="0" max="100" id="score-3" placeholder="0~100" />
+    </div>
+    <div class="team-row">
+      <div class="team-name">4번 팀</div>
+      <input type="number" min="0" max="100" id="score-4" placeholder="0~100" />
+    </div>
+    <div class="team-row">
+      <div class="team-name">5번 팀</div>
+      <input type="number" min="0" max="100" id="score-5" placeholder="0~100" />
+    </div>
+    <div class="team-row">
+      <div class="team-name">6번 팀</div>
+      <input type="number" min="0" max="100" id="score-6" placeholder="0~100" />
+    </div>
   </div>
 
-  <table>
-    <thead>
-      <tr>
-        <th>팀</th>
-        <th>심사위원 1</th>
-        <th>심사위원 2</th>
-        <th>심사위원 3</th>
-        <th>심사위원 4</th>
-        <th>심사위원 5</th>
-      </tr>
-    </thead>
-    <tbody>
-      <!-- 1~6번 팀 행 -->
-      <tr data-team="1">
-        <td>1번 팀</td>
-        <td><input type="number" min="0" max="100" id="j1-1" /></td>
-        <td><input type="number" min="0" max="100" id="j2-1" /></td>
-        <td><input type="number" min="0" max="100" id="j3-1" /></td>
-        <td><input type="number" min="0" max="100" id="j4-1" /></td>
-        <td><input type="number" min="0" max="100" id="j5-1" /></td>
-      </tr>
-      <tr data-team="2">
-        <td>2번 팀</td>
-        <td><input type="number" min="0" max="100" id="j1-2" /></td>
-        <td><input type="number" min="0" max="100" id="j2-2" /></td>
-        <td><input type="number" min="0" max="100" id="j3-2" /></td>
-        <td><input type="number" min="0" max="100" id="j4-2" /></td>
-        <td><input type="number" min="0" max="100" id="j5-2" /></td>
-      </tr>
-      <tr data-team="3">
-        <td>3번 팀</td>
-        <td><input type="number" min="0" max="100" id="j1-3" /></td>
-        <td><input type="number" min="0" max="100" id="j2-3" /></td>
-        <td><input type="number" min="0" max="100" id="j3-3" /></td>
-        <td><input type="number" min="0" max="100" id="j4-3" /></td>
-        <td><input type="number" min="0" max="100" id="j5-3" /></td>
-      </tr>
-      <tr data-team="4">
-        <td>4번 팀</td>
-        <td><input type="number" min="0" max="100" id="j1-4" /></td>
-        <td><input type="number" min="0" max="100" id="j2-4" /></td>
-        <td><input type="number" min="0" max="100" id="j3-4" /></td>
-        <td><input type="number" min="0" max="100" id="j4-4" /></td>
-        <td><input type="number" min="0" max="100" id="j5-4" /></td>
-      </tr>
-      <tr data-team="5">
-        <td>5번 팀</td>
-        <td><input type="number" min="0" max="100" id="j1-5" /></td>
-        <td><input type="number" min="0" max="100" id="j2-5" /></td>
-        <td><input type="number" min="0" max="100" id="j3-5" /></td>
-        <td><input type="number" min="0" max="100" id="j4-5" /></td>
-        <td><input type="number" min="0" max="100" id="j5-5" /></td>
-      </tr>
-      <tr data-team="6">
-        <td>6번 팀</td>
-        <td><input type="number" min="0" max="100" id="j1-6" /></td>
-        <td><input type="number" min="0" max="100" id="j2-6" /></td>
-        <td><input type="number" min="0" max="100" id="j3-6" /></td>
-        <td><input type="number" min="0" max="100" id="j4-6" /></td>
-        <td><input type="number" min="0" max="100" id="j5-6" /></td>
-      </tr>
-    </tbody>
-  </table>
+  <button class="btn" onclick="saveScores()">점수 저장</button>
 
-  <button class="btn" onclick="saveScores()">모든 점수 저장</button>
-
-  <div class="msg" id="msg"></div>
+  <div class="msg" id="msg">각 팀의 점수를 입력한 후, 저장 버튼을 눌러주세요.</div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-    import { getDatabase, ref, set, get } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+    import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDFvZOf2-48Qw6Ttu27h4aEcc58HwuaKdI",
@@ -172,61 +135,55 @@
     const db = getDatabase(app);
     const participantsRef = ref(db, "talentShow/participants");
 
-    // 기존 점수를 불러와서 폼에 미리 채우기
-    async function loadExistingScores() {
+    // URL에서 judge 쿼리 파라미터 읽기 (?judge=j1 형태)
+    const params = new URLSearchParams(window.location.search);
+    const judgeKey = params.get("judge") || "j1";  // 기본 j1
+    const judgeLabelMap = {
+      j1: "심사위원 1번",
+      j2: "심사위원 2번",
+      j3: "심사위원 3번",
+      j4: "심사위원 4번",
+      j5: "심사위원 5번"
+    };
+    document.getElementById("judgeLabel").textContent = judgeLabelMap[judgeKey] || "심사위원";
+
+    // 기존 점수 불러와서 입력창에 채우기
+    async function loadExisting() {
       const snapshot = await get(participantsRef);
       const data = snapshot.val() || {};
       for (let i = 1; i <= 6; i++) {
         const p = data[String(i)];
         if (!p || !p.judgeScores) continue;
-        const s = p.judgeScores;
-        for (let j = 1; j <= 5; j++) {
-          const input = document.getElementById(`j${j}-${i}`);
-          if (input) {
-            const val = s[`j${j}`];
-            if (typeof val === "number") {
-              input.value = val;
-            }
-          }
+        const val = p.judgeScores[judgeKey];
+        if (typeof val === "number") {
+          document.getElementById("score-" + i).value = val;
         }
       }
     }
-
-    loadExistingScores();
+    loadExisting();
 
     window.saveScores = async function () {
       const msgEl = document.getElementById("msg");
-      msgEl.textContent = "저장 중...";
+      msgEl.textContent = "저장 중입니다...";
 
-      const newData = {};
-      for (let i = 1; i <= 6; i++) {
-        newData[i] = { judgeScores: {}, audienceVotes: 0 }; // audienceVotes는 기존 값 유지 위해 아래에서 덮어씀
-        for (let j = 1; j <= 5; j++) {
-          const input = document.getElementById(`j${j}-${i}`);
-          let val = Number(input.value);
-          if (isNaN(val)) val = 0;
-          if (val < 0) val = 0;
-          if (val > 100) val = 100;
-          newData[i].judgeScores[`j${j}`] = val;
-        }
-      }
-
-      // 기존 audienceVotes를 유지하기 위해 한 번 읽은 뒤 합쳐서 저장
       const snapshot = await get(participantsRef);
       const current = snapshot.val() || {};
+
+      const updates = {};
       for (let i = 1; i <= 6; i++) {
-        const key = String(i);
-        const cur = current[key];
-        if (cur && typeof cur.audienceVotes === "number") {
-          newData[i].audienceVotes = cur.audienceVotes;
-        } else {
-          newData[i].audienceVotes = 0;
-        }
+        const input = document.getElementById("score-" + i);
+        let val = Number(input.value);
+        if (isNaN(val)) val = 0;
+        if (val < 0) val = 0;
+        if (val > 100) val = 100;
+
+        const path = "talentShow/participants/" + i + "/judgeScores/" + judgeKey;
+        updates[path] = val;
       }
 
       try {
-        await set(participantsRef, newData);
-        msgEl.textContent = "모든 점수가 성공적으로 저장되었습니다.";
+        await update(ref(db), updates);
+        msgEl.textContent = "점수가 저장되었습니다. 감사드립니다!";
       } catch (e) {
         console.error(e);
         msgEl.textContent = "저장 중 오류가 발생했습니다. 다시 시도해주세요.";
